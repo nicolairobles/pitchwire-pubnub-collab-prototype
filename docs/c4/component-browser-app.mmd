@@ -1,0 +1,43 @@
+C4Component
+title Component View - Browser App Container
+
+Container_Boundary(browserApp, "Browser App - React client") {
+  Component(reviewRoom, "ReviewRoomClient", "React orchestration component", "Bootstraps persona, PubNub token, provider lifecycle, editor state, and panels.")
+  Component(collabEditor, "Tiptap Editor", "Collaborative editor UI", "Rich text editing surface bound to Yjs.")
+  Component(yDoc, "Y.Doc", "Yjs CRDT document", "Conflict-free document state for concurrent customer/reviewer edits.")
+  Component(reviewPanels, "Review Panels", "React UI components", "Suggestions, activity, and reviewer actions.")
+  Component(presenceUi, "Presence UI", "Presence strip + overlay", "Shows active role, pointer, editor caret, and typing state.")
+  Component(eventInspector, "Event Inspector", "Realtime event panel", "Shows event type, PubNub channel, sender, and payload summary.")
+}
+
+Container_Boundary(pubnubLayer, "PubNub realtime layer") {
+  Component(provider, "PubNubYjsProvider", "Yjs provider + PubNub JS SDK", "Encodes Yjs updates, filters self/duplicate events, publishes typed messages.")
+  System_Ext(pubnub, "PubNub Managed Service", "Access Manager, release-scoped Pub/Sub, native Presence, presence mirror, comments, activity, notifications, and short replay.")
+  Component(nativePresence, "Native Presence State", "setState + hereNow + -pnpres", "Mouse page position, editor caret, and typing identity.")
+}
+
+Container_Boundary(supporting, "Supporting services") {
+  Container(apiRoutes, "Next.js API Routes", "Next.js Route Handlers", "Token, AI reviewer, and snapshot endpoints.")
+  Component(tokenRoute, "PubNub Token Route", "Server-side Access Manager grant", "Uses secret key server-side; browser receives scoped token.")
+  Component(aiRoute, "AI Reviewer API", "Next.js route", "Builds guarded prompt and JSON schema request.")
+  System_Ext(openai, "OpenAI", "External AI service", "Returns structured editorial suggestions.")
+  ContainerDb(snapshot, "Snapshot Store", "In-memory demo state", "Hydrates late joiners during local prototype.")
+  ContainerDb(pitchwire, "Pitchwire", "Future API + Postgres", "Future durable release, media, billing, and audit source of truth.")
+}
+
+Rel(reviewRoom, apiRoutes, "Fetches token, AI suggestions, and snapshot", "HTTPS / JSON")
+Rel(reviewRoom, collabEditor, "Renders editor and receives editor instance", "React props")
+Rel(collabEditor, yDoc, "Reads/writes shared document state", "Yjs binding")
+Rel(yDoc, provider, "Emits local binary updates and applies remote updates", "Yjs update API")
+Rel(provider, pubnub, "Publishes/subscribes to release-scoped channels", "PubNub SDK")
+Rel(provider, nativePresence, "Sets and hydrates native presence state", "setState / hereNow")
+Rel(tokenRoute, pubnub, "Grants scoped user token", "Access Manager")
+Rel(reviewRoom, reviewPanels, "Supplies suggestions, activity, and actions", "React state/props")
+Rel(reviewRoom, presenceUi, "Supplies active collaborators and remote pointer/caret state", "React state/props")
+Rel(reviewRoom, eventInspector, "Supplies channel-aware event stream", "React state/props")
+Rel(reviewPanels, reviewRoom, "Accepts/rejects suggestions and asks AI reviewer", "React callbacks")
+Rel(aiRoute, openai, "Requests structured suggestions", "OpenAI API")
+Rel(apiRoutes, snapshot, "Reads/writes demo snapshot", "HTTP / in-memory")
+Rel(apiRoutes, pitchwire, "Future accepted draft commit", "Pitchwire API")
+
+UpdateLayoutConfig($c4ShapeInRow="3", $c4BoundaryInRow="1")

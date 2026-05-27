@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="820" viewBox="0 0 1280 820" role="img" aria-labelledby="title desc">
+  <title id="title">C4 Level 2 - Container View</title>
+  <desc id="desc">Container diagram for the Pitchwire PubNub collaboration prototype.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+    <marker id="arrow-pubnub" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#d1133a"/></marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.09"/></filter>
+    <style>
+      .bg { fill: #f8fafc; }
+      .title { font: 700 30px Arial, sans-serif; fill: #0f172a; }
+      .subtitle { font: 16px Arial, sans-serif; fill: #475569; }
+      .note { font: 13px Arial, sans-serif; fill: #64748b; }
+      .scope { fill: #ffffff; stroke: #cbd5e1; stroke-width: 2; stroke-dasharray: 10 7; }
+      .scopeHeader { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 2; }
+      .pubnubScope { fill: #fff7f8; stroke: #d1133a; stroke-width: 2.5; stroke-dasharray: 10 7; }
+      .pubnubHeader { fill: #ffe8ed; stroke: #d1133a; stroke-width: 2.5; }
+      .scopeTitle { font: 700 18px Arial, sans-serif; fill: #0f172a; }
+      .scopeTitlePubNub { font: 700 18px Arial, sans-serif; fill: #9f1239; }
+      .scopeSubtitle { font: 14px Arial, sans-serif; fill: #475569; }
+      .node { fill: #ffffff; stroke: #94a3b8; stroke-width: 2; filter: url(#shadow); }
+      .nodeDashed { fill: #ffffff; stroke: #94a3b8; stroke-width: 2; stroke-dasharray: 8 6; filter: url(#shadow); }
+      .pubnubNode { fill: #fff1f3; stroke: #d1133a; stroke-width: 2.7; filter: url(#shadow); }
+      .name { font: 700 18px Arial, sans-serif; fill: #0f172a; text-anchor: middle; }
+      .pubnubName { font: 700 18px Arial, sans-serif; fill: #9f1239; text-anchor: middle; }
+      .type { font: 13px Arial, sans-serif; fill: #475569; text-anchor: middle; }
+      .descText { font: 14px Arial, sans-serif; fill: #334155; text-anchor: middle; }
+      .glyph { fill: none; stroke: #64748b; stroke-width: 1.8; }
+      .glyphPubNub { fill: none; stroke: #d1133a; stroke-width: 2; }
+      .rel { fill: none; stroke: #64748b; stroke-width: 2.6; marker-end: url(#arrow); }
+      .relDashed { fill: none; stroke: #64748b; stroke-width: 2.6; stroke-dasharray: 8 7; marker-end: url(#arrow); }
+      .relPubNub { fill: none; stroke: #d1133a; stroke-width: 3.2; marker-end: url(#arrow-pubnub); }
+      .relPubNubDashed { fill: none; stroke: #d1133a; stroke-width: 3.2; stroke-dasharray: 8 7; marker-end: url(#arrow-pubnub); }
+      .labelBg { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.2; }
+      .relLabel { font: 700 15px Arial, sans-serif; fill: #0f172a; text-anchor: middle; }
+      .relTech { font: 13px Arial, sans-serif; fill: #475569; text-anchor: middle; }
+      .legendTitle { font: 700 15px Arial, sans-serif; fill: #0f172a; }
+      .legendText { font: 13px Arial, sans-serif; fill: #334155; }
+    </style>
+  </defs>
+  <rect class="bg" width="1280" height="820"/>
+  <text x="70" y="58" class="title">C4 Level 2 - Container View</text>
+  <text x="70" y="88" class="subtitle">Scope: runtime containers in the prototype, with PubNub isolated as the managed realtime layer.</text>
+  <rect x="300" y="122" width="650" height="560" rx="20" class="scope"/>
+  <rect x="300" y="122" width="650" height="72" rx="20" class="scopeHeader"/>
+  <path d="M300,194 H950" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="328" y="157" class="scopeTitle">Pitchwire Collaboration Prototype</text>
+  <text x="328" y="180" class="scopeSubtitle">Next.js prototype runtime</text>
+  <g>
+    <rect x="60" y="198" width="190" height="92" rx="14" class="node"/>
+    <rect x="82" y="220" width="34" height="26" rx="5" class="glyph"/>
+    <path d="M89,228 H109 M89,235 H106 M89,242 H102" class="glyph"/>
+    <text x="155" y="236" class="name">Customer</text>
+    <text x="155" y="262" class="type">Person</text>
+    <text x="155" y="290" class="descText">Uses review room.</text>
+  </g>
+  <g>
+    <rect x="60" y="395" width="190" height="92" rx="14" class="node"/>
+    <rect x="82" y="417" width="34" height="26" rx="5" class="glyph"/>
+    <path d="M89,425 H109 M89,432 H106 M89,439 H102" class="glyph"/>
+    <text x="155" y="433" class="name">Reviewer</text>
+    <text x="155" y="459" class="type">Person</text>
+    <text x="155" y="487" class="descText">Adds suggestions.</text>
+  </g>
+  <g>
+    <rect x="360" y="205" width="245" height="126" rx="14" class="node"/>
+    <rect x="382" y="227" width="34" height="26" rx="5" class="glyph"/>
+    <path d="M389,235 H409 M389,242 H406 M389,249 H402" class="glyph"/>
+    <text x="482.5" y="243" class="name">Browser App</text>
+    <text x="482.5" y="269" class="type">Container: React, Tiptap, Yjs</text>
+    <text x="482.5" y="297" class="descText">Shared editor, presence UI,</text>
+    <text x="482.5" y="318" class="descText">event inspector, PubNub SDK.</text>
+  </g>
+  <g>
+    <rect x="665" y="205" width="245" height="126" rx="14" class="node"/>
+    <rect x="687" y="227" width="34" height="26" rx="5" class="glyph"/>
+    <path d="M694,235 H714 M694,242 H711 M694,249 H707" class="glyph"/>
+    <text x="787.5" y="243" class="name">Next.js API Routes</text>
+    <text x="787.5" y="269" class="type">Container: route handlers</text>
+    <text x="787.5" y="297" class="descText">Token grant, AI reviewer,</text>
+    <text x="787.5" y="318" class="descText">and snapshot endpoints.</text>
+  </g>
+  <g>
+    <rect x="392" y="475" width="180" height="126" rx="14" class="node"/>
+    <text x="482" y="513" class="name">Demo Snapshot Store</text>
+    <text x="482" y="539" class="type">Container: in-memory</text>
+    <text x="482" y="567" class="descText">Reload convenience only.</text>
+  </g>
+  <ellipse cx="434" cy="505" rx="18" ry="6" class="glyph"/>
+  <path d="M416,505 V535 C416,543 452,543 452,535 V505" class="glyph"/>
+  <path d="M416,520 C416,528 452,528 452,520" class="glyph"/>
+  <g>
+    <rect x="1010" y="168" width="225" height="142" rx="14" class="pubnubNode"/>
+    <circle cx="1041" cy="204" r="5.5" class="glyphPubNub"/>
+    <circle cx="1063" cy="194" r="5.5" class="glyphPubNub"/>
+    <circle cx="1063" cy="215" r="5.5" class="glyphPubNub"/>
+    <path d="M1046,202 L1058,196 M1046,206 L1058,213" class="glyphPubNub"/>
+    <text x="1122.5" y="206" class="pubnubName">PubNub</text>
+    <text x="1122.5" y="232" class="type">Managed realtime service</text>
+    <text x="1122.5" y="260" class="descText">Channels, native Presence,</text>
+    <text x="1122.5" y="281" class="descText">Access Manager, replay paths.</text>
+  </g>
+  <g>
+    <rect x="1010" y="360" width="225" height="100" rx="14" class="node"/>
+    <rect x="1032" y="382" width="34" height="26" rx="5" class="glyph"/>
+    <path d="M1039,390 H1059 M1039,397 H1056 M1039,404 H1052" class="glyph"/>
+    <text x="1122.5" y="398" class="name">OpenAI</text>
+    <text x="1122.5" y="424" class="type">External service</text>
+    <text x="1122.5" y="452" class="descText">Editorial suggestions.</text>
+  </g>
+  <g>
+    <rect x="1010" y="548" width="225" height="115" rx="14" class="nodeDashed"/>
+    <text x="1122.5" y="586" class="name">Pitchwire</text>
+    <text x="1122.5" y="612" class="type">Production system</text>
+    <text x="1122.5" y="640" class="descText">Future durable source of truth.</text>
+  </g>
+  <ellipse cx="1052" cy="578" rx="18" ry="6" class="glyph"/>
+  <path d="M1034,578 V608 C1034,616 1070,616 1070,608 V578" class="glyph"/>
+  <path d="M1034,593 C1034,601 1070,601 1070,593" class="glyph"/>
+  <path d="M250,244 L360,266" class="rel"/>
+  <g>
+    <rect x="205" y="200" width="200" height="48" rx="12" class="labelBg"/>
+    <text x="305" y="220" class="relLabel">uses review room</text>
+    <text x="305" y="240" class="relTech">HTTPS</text>
+  </g>
+  <path d="M250,441 L360,292" class="rel"/>
+  <g>
+    <rect x="206" y="360" width="200" height="48" rx="12" class="labelBg"/>
+    <text x="306" y="380" class="relLabel">uses review room</text>
+    <text x="306" y="400" class="relTech">HTTPS</text>
+  </g>
+  <path d="M605,268 L665,268" class="rel"/>
+  <g>
+    <rect x="540" y="222" width="190" height="48" rx="12" class="labelBg"/>
+    <text x="635" y="242" class="relLabel">token / AI / snapshot</text>
+    <text x="635" y="262" class="relTech">HTTPS / JSON</text>
+  </g>
+  <path d="M605,236 C748,145 884,132 1010,218" class="relPubNub"/>
+  <g>
+    <rect x="694" y="116" width="220" height="48" rx="12" class="labelBg"/>
+    <text x="804" y="136" class="relLabel">collaboration messages</text>
+    <text x="804" y="156" class="relTech">PubNub SDK</text>
+  </g>
+  <path d="M910,246 C950,240 972,232 1010,226" class="relPubNub"/>
+  <g>
+    <rect x="866" y="186" width="200" height="48" rx="12" class="labelBg"/>
+    <text x="966" y="206" class="relLabel">grant scoped token</text>
+    <text x="966" y="226" class="relTech">Access Manager</text>
+  </g>
+  <path d="M910,302 C970,326 988,368 1010,406" class="rel"/>
+  <g>
+    <rect x="871" y="326" width="190" height="48" rx="12" class="labelBg"/>
+    <text x="966" y="346" class="relLabel">request suggestions</text>
+    <text x="966" y="366" class="relTech">HTTPS</text>
+  </g>
+  <path d="M690,331 C650,426 594,500 572,530" class="rel"/>
+  <g>
+    <rect x="570" y="424" width="170" height="48" rx="12" class="labelBg"/>
+    <text x="655" y="444" class="relLabel">demo snapshot</text>
+    <text x="655" y="464" class="relTech">in-process</text>
+  </g>
+  <path d="M910,330 C982,420 1004,530 1010,592" class="relDashed"/>
+  <g>
+    <rect x="885" y="476" width="170" height="48" rx="12" class="labelBg"/>
+    <text x="970" y="496" class="relLabel">future commit</text>
+    <text x="970" y="516" class="relTech">Pitchwire API</text>
+  </g>
+  <g>
+    <rect x="60" y="736" width="1160" height="58" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+    <text x="86" y="770" class="legendTitle">Legend</text>
+    <rect x="190" y="757" width="22" height="16" rx="4" class="node"/>
+    <text x="224" y="770" class="legendText">prototype or supporting system</text>
+    <rect x="465" y="757" width="22" height="16" rx="4" class="pubnubNode"/>
+    <text x="499" y="770" class="legendText">PubNub managed layer</text>
+    <line x1="740" y1="765" x2="788" y2="765" class="relPubNub"/>
+    <text x="802" y="770" class="legendText">realtime/token path</text>
+    <line x1="995" y1="765" x2="1043" y2="765" class="rel"/>
+    <text x="1057" y="770" class="legendText">HTTPS or local path</text>
+  </g>
+</svg>

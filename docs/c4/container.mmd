@@ -1,0 +1,26 @@
+C4Container
+title Container View - Pitchwire Collaboration Prototype
+
+Person(customer, "Customer", "Edits and approves release changes.")
+Person(reviewer, "Editorial Reviewer", "Reviews release and adds suggestions.")
+
+System_Boundary(collab, "Pitchwire Collaboration Prototype") {
+  Container(browserApp, "Browser App", "React, Tiptap, Yjs, PubNub SDK", "Interactive review room running in customer/reviewer browser windows.")
+  Container(apiRoutes, "Next.js API Routes", "Next.js Route Handlers / TypeScript", "Issues PubNub tokens, calls OpenAI, and stores demo snapshots.")
+  ContainerDb(snapshotStore, "Demo Snapshot Store", "In-memory process state", "Reload convenience for the prototype; not the production source of truth.")
+}
+
+System_Ext(pubnub, "PubNub", "Realtime channels, presence, and Access Manager.")
+System_Ext(openai, "OpenAI", "Structured editorial suggestions.")
+System_Ext(pitchwire, "Pitchwire", "Future production release, media, billing, and audit system.")
+
+Rel(customer, browserApp, "Uses review room", "HTTPS")
+Rel(reviewer, browserApp, "Uses review room", "HTTPS")
+Rel(browserApp, apiRoutes, "Requests token, AI review, and snapshot APIs", "HTTPS / JSON")
+Rel(browserApp, pubnub, "Publishes/subscribes release-scoped collaboration messages", "PubNub SDK")
+Rel(apiRoutes, pubnub, "Creates scoped Access Manager token bound to PubNub userId", "PubNub SDK + secret key")
+Rel(apiRoutes, openai, "Requests editorial suggestions", "HTTPS / OpenAI Responses API")
+Rel(apiRoutes, snapshotStore, "Reads/writes demo Yjs snapshot", "In-process call")
+Rel(apiRoutes, pitchwire, "Future commit of accepted draft and review artifacts", "HTTPS / JSON")
+
+UpdateLayoutConfig($c4ShapeInRow="3", $c4BoundaryInRow="1")

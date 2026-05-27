@@ -1,0 +1,19 @@
+C4Context
+title System Context - Pitchwire Collaboration Prototype
+
+Person(customer, "Customer", "Submits a press release, edits the draft, and approves suggested changes.")
+Person(reviewer, "Editorial Reviewer", "Reviews the release, adds suggestions, and supports the customer during revision.")
+
+System(collab, "Pitchwire Collaboration Prototype", "Standalone Next.js prototype for realtime collaborative press release review.")
+
+System_Ext(pubnub, "PubNub", "Realtime messaging, release-scoped channels, presence, and Access Manager tokens.")
+System_Ext(openai, "OpenAI", "Editorial suggestion generation using structured JSON responses.")
+System_Ext(pitchwire, "Pitchwire", "Existing production application and future source of truth for releases, media, billing, and audit history.")
+
+Rel(customer, collab, "Edits release draft and accepts/rejects suggestions", "HTTPS")
+Rel(reviewer, collab, "Reviews draft, collaborates live, and creates suggestions", "HTTPS")
+Rel(collab, pubnub, "Publishes/subscribes document, presence, activity, and suggestion events", "PubNub JavaScript SDK")
+Rel(collab, openai, "Requests structured editorial suggestions", "HTTPS / OpenAI Responses API")
+Rel(collab, pitchwire, "Future commit target for accepted draft and review record", "HTTPS / Postgres-backed API")
+
+UpdateLayoutConfig($c4ShapeInRow="3", $c4BoundaryInRow="1")
